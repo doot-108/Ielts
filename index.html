@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد اختبار IELTS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .header {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        margin-bottom: 30px;
+    }
+    
+    .header h1 {
+        color: #667eea;
+        font-size: 3em;
+        margin-bottom: 10px;
+    }
+    
+    .header p {
+        color: #666;
+        font-size: 1.2em;
+    }
+    
+    .nav-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin: 30px 0;
+    }
+    
+    .nav-btn {
+        padding: 15px 30px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .nav-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    
+    .section {
+        display: none;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin: 20px 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .section.active {
+        display: block;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .timer {
+        display: inline-block;
+        background: #ff6b6b;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    
+    .question-card {
+        background: #f8f9ff;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 15px;
+        border-left: 5px solid #667eea;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1em;
+        margin: 10px 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        background: #5a6fd8;
+        transform: translateY(-2px);
+    }
+    
+    .btn.danger {
+        background: #ff6b6b;
+    }
+    
+    .btn.success {
+        background: #51cf66;
+    }
+    
+    textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e6ed;
+        border-radius: 10px;
+        font-size: 1em;
+        resize: vertical;
+        min-height: 200px;
+    }
+    
+    select, input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e6ed;
+        border-radius: 10px;
+        font-size: 1em;
+        margin: 5px 0;
+    }
+    
+    .score {
+        background: #d4edda;
+        color: #155724;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        text-align: center;
+        font-weight: bold;
+    }
+    
+    .youtube-embed {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+    
+    .youtube-embed iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #e0e6ed;
+        border-radius: 5px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+    
+    .progress {
+        height: 100%;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        transition: width 0.3s ease;
+    }
+    
+    h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
+    
+    h3 {
+        color: #764ba2;
+        margin: 15px 0;
+    }
+    
+    .ielts-info {
+        background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin: 20px 0;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+    
+    .info-card {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .record-btn {
+        background: #ff6b6b;
+        border: none;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.1em;
+        margin: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .record-btn:hover {
+        background: #ff5252;
+        transform: scale(1.05);
+    }
+    
+    .record-btn.recording {
+        background: #4caf50;
+        animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .daily-tracker {
+        background: #fff3cd;
+        border: 2px solid #ffeaa7;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        text-align: center;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 إعداد اختبار IELTS</h1>
+            <p>منصة شاملة لإعدادك لاختبار IELTS بكفاءة عالية</p>
+            <div class="daily-tracker">
+                <h3>🗓️ متتبع الممارسة اليومية</h3>
+                <p>أيام الممارسة المتتالية: <span id="streak-counter">0</span></p>
+                <p>آخر ممارسة: <span id="last-practice">لم تبدأ بعد</span></p>
+            </div>
+        </div>
+
+```
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection('about')">ما هو IELTS؟</button>
+        <button class="nav-btn" onclick="showSection('listening')">🎧 الاستماع</button>
+        <button class="nav-btn" onclick="showSection('reading')">📖 القراءة</button>
+        <button class="nav-btn" onclick="showSection('writing')">✍️ الكتابة</button>
+        <button class="nav-btn" onclick="showSection('speaking')">🗣️ التحدث</button>
+    </div>
+
+    <!-- About IELTS Section -->
+    <div id="about" class="section">
+        <div class="ielts-info">
+            <h2>🎯 ما هو اختبار IELTS؟</h2>
+            <p>اختبار IELTS (International English Language Testing System) هو أحد أهم اختبارات إتقان اللغة الإنجليزية عالمياً. يقيس قدرتك على التواصل باللغة الإنجليزية في أربعة مهارات أساسية.</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎧 الاستماع (30 دقيقة)</h3>
+                    <p>4 أقسام، 40 سؤال. يختبر قدرتك على فهم المحادثات والمحاضرات باللغة الإنجليزية.</p>
+                </div>
+                <div class="info-card">
+                    <h3>📖 القراءة (60 دقيقة)</h3>
+                    <p>3 نصوص، 40 سؤال. يقيس فهمك للنصوص الأكاديمية والعامة.</p>
+                </div>
+                <div class="info-card">
+                    <h3>✍️ الكتابة (60 دقيقة)</h3>
+                    <p>مهمتان: وصف الرسوم البيانية ومقال رأي أو حجة.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🗣️ التحدث (11-14 دقيقة)</h3>
+                    <p>3 أجزاء: مقدمة، موضوع طويل، ومناقشة مفصلة.</p>
+                </div>
+            </div>
+            
+            <h3>📊 نظام التقييم</h3>
+            <p>يتم تقييم كل مهارة من 0 إلى 9، والدرجة الإجمالية هي متوسط الدرجات الأربع. معظم الجامعات تتطلب 6.0 أو أعلى.</p>
+        </div>
+    </div>
+
+    <!-- Listening Section -->
+    <div id="listening" class="section">
+        <h2>🎧 قسم الاستماع</h2>
+        <div class="timer" id="listening-timer">60:00</div>
+        <button class="btn" onclick="startListeningTimer()">ابدأ المؤقت (ساعة)</button>
+        <button class="btn danger" onclick="resetTimer('listening')">إعادة تعيين</button>
+        
+        <div class="question-card">
+            <h3>📺 مقاطع تدريبية من YouTube</h3>
+            <select id="youtube-select" onchange="changeVideo()">
+                <option value="J_EQDtpYSJM">IELTS Listening Practice 1</option>
+                <option value="1CgGEWiCcgE">IELTS Listening Practice 2</option>
+                <option value="2rFkVLDTnhc">IELTS Listening Practice 3</option>
+                <option value="kVpBJZz7CnE">IELTS Listening Practice 4</option>
+            </select>
+            
+            <div class="youtube-embed" id="youtube-container">
+                <iframe src="https://www.youtube.com/embed/J_EQDtpYSJM" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <h3>🎯 أسئلة الاستماع</h3>
+            <div id="listening-questions">
+                <p><strong>السؤال 1:</strong> ما هو الموضوع الرئيسي للمحادثة؟</p>
+                <input type="text" id="q1" placeholder="اكتب إجابتك هنا...">
+                
+                <p><strong>السؤال 2:</strong> كم عدد الأشخاص المتحدثين؟</p>
+                <input type="text" id="q2" placeholder="اكتب إجابتك هنا...">
+                
+                <p><strong>السؤال 3:</strong> ما هو المكان المذكور في المحادثة؟</p>
+                <input type="text" id="q3" placeholder="اكتب إجابتك هنا...">
+            </div>
+            
+            <button class="btn success" onclick="checkListeningAnswers()">تحقق من الإجابات</button>
+            <div id="listening-score"></div>
+        </div>
+    </div>
+
+    <!-- Reading Section -->
+    <div id="reading" class="section">
+        <h2>📖 قسم القراءة</h2>
+        <div class="timer" id="reading-timer">60:00</div>
+        <button class="btn" onclick="startReadingTimer()">ابدأ المؤقت (ساعة)</button>
+        <button class="btn danger" onclick="resetTimer('reading')">إعادة تعيين</button>
+        
+        <div class="question-card">
+            <h3>📄 مقال للقراءة</h3>
+            <div id="reading-passage">
+                <h4>Climate Change and Its Impact on Global Agriculture</h4>
+                <p>Climate change represents one of the most significant challenges facing global agriculture in the 21st century. Rising temperatures, changing precipitation patterns, and increased frequency of extreme weather events are fundamentally altering the agricultural landscape across the globe. Scientists predict that by 2050, global temperatures could rise by 1.5 to 2 degrees Celsius, which would have profound implications for crop yields, livestock productivity, and food security worldwide.</p>
+                
+                <p>The agricultural sector is particularly vulnerable to climate change because it relies heavily on predictable weather patterns and stable environmental conditions. Crops such as wheat, rice, and maize, which form the backbone of global food systems, are especially sensitive to temperature fluctuations and changes in rainfall patterns. Research indicates that even small increases in average temperatures can significantly reduce crop yields in many regions, particularly in tropical and subtropical areas where temperatures are already near the upper limits of crop tolerance.</p>
+                
+                <p>Water availability is another critical concern. Climate change is expected to intensify the global water cycle, leading to more severe droughts in some regions and increased flooding in others. This variability poses significant challenges for irrigation systems and rain-fed agriculture. Many of the world's major agricultural regions, including parts of California, Australia, and the Mediterranean basin, are already experiencing increased water stress due to changing precipitation patterns and rising temperatures.</p>
+                
+                <p>However, climate change also presents opportunities for adaptation and innovation in agriculture. Farmers and agricultural scientists are developing new crop varieties that are more resistant to heat, drought, and pests. Precision agriculture technologies, including satellite monitoring and data analytics, are helping farmers optimize their use of water, fertilizers, and pesticides. Additionally, some regions at higher latitudes may experience improved growing conditions as temperatures rise, potentially opening up new areas for agricultural production.</p>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <h3>❓ أسئلة القراءة</h3>
+            <div id="reading-questions">
+                <div class="question">
+                    <p><strong>1. According to the passage, by 2050, global temperatures could rise by:</strong></p>
+                    <input type="radio" name="q1" value="a"> a) 0.5 to 1 degree Celsius<br>
+                    <input type="radio" name="q1" value="b"> b) 1.5 to 2 degrees Celsius<br>
+                    <input type="radio" name="q1" value="c"> c) 2.5 to 3 degrees Celsius<br>
+                    <input type="radio" name="q1" value="d"> d) 3.5 to 4 degrees Celsius
+                </div>
+
+                <div class="question">
+                    <p><strong>2. Which crops are mentioned as being the backbone of global food systems?</strong></p>
+                    <input type="text" placeholder="اكتب إجابتك هنا..." id="reading-q2">
+                </div>
+
+                <div class="question">
+                    <p><strong>3. The passage suggests that climate change will:</strong></p>
+                    <input type="radio" name="q3" value="a"> a) Only have negative effects on agriculture<br>
+                    <input type="radio" name="q3" value="b"> b) Only affect tropical regions<br>
+                    <input type="radio" name="q3" value="c"> c) Present both challenges and opportunities<br>
+                    <input type="radio" name="q3" value="d"> d) Have no significant impact on crop yields
+                </div>
+
+                <div class="question">
+                    <p><strong>4. Which regions are mentioned as already experiencing water stress?</strong></p>
+                    <input type="text" placeholder="اكتب إجابتك هنا..." id="reading-q4">
+                </div>
+
+                <div class="question">
+                    <p><strong>5. True/False: Higher latitude regions may benefit from climate change.</strong></p>
+                    <input type="radio" name="q5" value="true"> True<br>
+                    <input type="radio" name="q5" value="false"> False
+                </div>
+
+                <div class="question">
+                    <p><strong>6. What technology is mentioned to help farmers optimize resource use?</strong></p>
+                    <input type="text" placeholder="اكتب إجابتك هنا..." id="reading-q6">
+                </div>
+
+                <div class="question">
+                    <p><strong>7. The main purpose of this passage is to:</strong></p>
+                    <input type="radio" name="q7" value="a"> a) Criticize current agricultural practices<br>
+                    <input type="radio" name="q7" value="b"> b) Explain the impact of climate change on agriculture<br>
+                    <input type="radio" name="q7" value="c"> c) Promote new farming technologies<br>
+                    <input type="radio" name="q7" value="d"> d) Compare different global regions
+                </div>
+            </div>
+            
+            <button class="btn success" onclick="checkReadingAnswers()">تحقق من الإجابات</button>
+            <div id="reading-score"></div>
+        </div>
+    </div>
+
+    <!-- Writing Section -->
+    <div id="writing" class="section">
+        <h2>✍️ قسم الكتابة</h2>
+        <div class="timer" id="writing-timer">60:00</div>
+        <button class="btn" onclick="startWritingTimer()">ابدأ المؤقت (ساعة)</button>
+        <button class="btn danger" onclick="resetTimer('writing')">إعادة تعيين</button>
+        
+        <div class="question-card">
+            <h3>📝 مواضيع الكتابة الشائعة</h3>
+            <select id="writing-topic" onchange="loadWritingTopic()">
+                <option value="education">التعليم والتكنولوجيا</option>
+                <option value="environment">البيئة وتغير المناخ</option>
+                <option value="health">الصحة ونمط الحياة</option>
+                <option value="technology">التكنولوجيا والمجتمع</option>
+                <option value="work">العمل والحياة المهنية</option>
+                <option value="culture">الثقافة والتقاليد</option>
+            </select>
+            
+            <div id="writing-prompt">
+                <h4>الموضوع: تأثير التكنولوجيا على التعليم</h4>
+                <p><strong>Task 2:</strong> Some people believe that technology has made learning more accessible and effective, while others argue that it has reduced the quality of education and human interaction. Discuss both views and give your own opinion.</p>
+                <p><em>Write at least 250 words.</em></p>
+            </div>
+            
+            <textarea id="writing-area" placeholder="ابدأ في كتابة مقالك هنا... (250 كلمة على الأقل)"></textarea>
+            
+            <div style="margin: 15px 0;">
+                <span>عدد الكلمات: <span id="word-count">0</span></span>
+                <div class="progress-bar">
+                    <div class="progress" id="word-progress"></div>
+                </div>
+            </div>
+            
+            <button class="btn success" onclick="analyzeWriting()">تحليل المقال</button>
+            <button class="btn" onclick="saveWriting()">حفظ المقال</button>
+            
+            <div id="writing-analysis"></div>
+        </div>
+    </div>
+
+    <!-- Speaking Section -->
+    <div id="speaking" class="section">
+        <h2>🗣️ قسم التحدث</h2>
+        <div class="timer" id="speaking-timer">00:30</div>
+        <button class="btn" onclick="startSpeakingTimer()">ابدأ المؤقت (30 ثانية)</button>
+        <button class="btn danger" onclick="resetTimer('speaking')">إعادة تعيين</button>
+        
+        <div class="question-card">
+            <h3>🎤 أسئلة التحدث الشائعة</h3>
+            <select id="speaking-category" onchange="loadSpeakingQuestions()">
+                <option value="part1">الجزء الأول: أسئلة شخصية</option>
+                <option value="part2">الجزء الثاني: موضوع طويل</option>
+                <option value="part3">الجزء الثالث: مناقشة مفصلة</option>
+            </select>
+            
+            <div id="speaking-question">
+                <h4>السؤال:</h4>
+                <p id="current-question">أخبرني عن نفسك وعن مدينتك.</p>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="record-btn" id="record-btn" onclick="toggleRecording()">🎤 ابدأ التسجيل</button>
+                <button class="btn" onclick="nextQuestion()">السؤال التالي</button>
+            </div>
+            
+            <div id="recording-status"></div>
+            <div id="speech-feedback"></div>
+        </div>
+
+        <div class="question-card">
+            <h3>💡 نصائح للتحدث</h3>
+            <ul>
+                <li>تحدث بوضوح ولا تتعجل</li>
+                <li>استخدم أمثلة شخصية لتوضيح أفكارك</li>
+                <li>تجنب الصمت الطويل - استخدم عبارات مثل "Well..." أو "Let me think..."</li>
+                <li>نوع في استخدام المفردات والتراكيب</li>
+                <li>أجب على كل أجزاء السؤال</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global variables
+    let timers = {};
+    let isRecording = false;
+    let currentQuestionIndex = 0;
+    let practiceData = JSON.parse(localStorage.getItem('ielts-practice') || '{}');
+
+    // Timer functions
+    function startListeningTimer() {
+        startTimer('listening', 3600); // 60 minutes
+    }
+
+    function startReadingTimer() {
+        startTimer('reading', 3600); // 60 minutes
+    }
+
+    function startWritingTimer() {
+        startTimer('writing', 3600); // 60 minutes
+    }
+
+    function startSpeakingTimer() {
+        startTimer('speaking', 30); // 30 seconds
+    }
+
+    function startTimer(section, seconds) {
+        if (timers[section]) {
+            clearInterval(timers[section]);
+        }
+        
+        let timeLeft = seconds;
+        const timerElement = document.getElementById(section + '-timer');
+        
+        timers[section] = setInterval(() => {
+            const minutes = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timers[section]);
+                alert(`انتهى وقت ${getSectionName(section)}!`);
+                updatePracticeStreak();
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function resetTimer(section) {
+        if (timers[section]) {
+            clearInterval(timers[section]);
+        }
+        const defaultTimes = {
+            'listening': '60:00',
+            'reading': '60:00',
+            'writing': '60:00',
+            'speaking': '00:30'
+        };
+        document.getElementById(section + '-timer').textContent = defaultTimes[section];
+    }
+
+    function getSectionName(section) {
+        const names = {
+            'listening': 'الاستماع',
+            'reading': 'القراءة',
+            'writing': 'الكتابة',
+            'speaking': 'التحدث'
+        };
+        return names[section] || section;
+    }
+
+    // Navigation
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    // YouTube video management
+    function changeVideo() {
+        const select = document.getElementById('youtube-select');
+        const container = document.getElementById('youtube-container');
+        const videoId = select.value;
+        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+    }
+
+    // Listening section
+    function checkListeningAnswers() {
+        const answers = {
+            q1: document.getElementById('q1').value.toLowerCase(),
+            q2: document.getElementById('q2').value.toLowerCase(),
+            q3: document.getElementById('q3').value.toLowerCase()
+        };
+        
+        let score = 0;
+        const feedback = [];
+        
+        // Sample correct answers (يمكن تعديلها حسب المحتوى الفعلي)
+        if (answers.q1.includes('education') || answers.q1.includes('تعليم')) {
+            score++;
+            feedback.push('✅ السؤال 1: صحيح');
+        } else {
+            feedback.push('❌ السؤال 1: راجع الإجابة');
+        }
+        
+        if (answers.q2 === '2' || answers.q2.includes('اثن') || answers.q2.includes('two')) {
+            score++;
+            feedback.push('✅ السؤال 2: صحيح');
+        } else {
+            feedback.push('❌ السؤال 2: راجع الإجابة');
+        }
+        
+        if (answers.q3.includes('university') || answers.q3.includes('جامعة')) {
+            score++;
+            feedback.push('✅ السؤال 3: صحيح');
+        } else {
+            feedback.push('❌ السؤال 3: راجع الإجابة');
+        }
+        
+        document.getElementById('listening-score').innerHTML = `
+            <div class="score">
+                <h3>النتيجة: ${score}/3</h3>
+                ${feedback.join('<br>')}
+            </div>
+        `;
+        
+        updatePracticeStreak();
+    }
+
+    // Reading section
+    function checkReadingAnswers() {
+        let score = 0;
+        const feedback = [];
+        
+        // Q1
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        if (q1 && q1.value === 'b') {
+            score++;
+            feedback.push('✅ السؤال 1: صحيح');
+        } else {
+            feedback.push('❌ السؤال 1: الإجابة الصحيحة هي b');
+        }
+        
+        // Q2
+        const q2 = document.getElementById('reading-q2').value.toLowerCase();
+        if (q2.includes('wheat') && q2.includes('rice') && q2.includes('maize')) {
+            score++;
+            feedback.push('✅ السؤال 2: صحيح');
+        } else {
+            feedback.push('❌ السؤال 2: الإجابة الصحيحة هي wheat, rice, and maize');
+        }
+        
+        // Q3
+        const q3 = document.querySelector('input[name="q3"]:checked');
+        if (q3 && q3.value === 'c') {
+            score++;
+            feedback.push('✅ السؤال 3: صحيح');
+        } else {
+            feedback.push('❌ السؤال 3: الإجابة الصحيحة هي c');
+        }
+        
+        // Q4
+        const q4 = document.getElementById('reading-q4').value.toLowerCase();
+        if (q4.includes('california') && q4.includes('australia') && q4.includes('mediterranean')) {
+            score++;
+            feedback.push('✅ السؤال 4: صحيح');
+        } else {
+            feedback.push('❌ السؤال 4: الإجابة الصحيحة هي California, Australia, and Mediterranean basin');
+        }
+        
+        // Q5
+        const q5 = document.querySelector('input[name="q5"]:checked');
+        if (q5 && q5.value === 'true') {
+            score++;
+            feedback.push('✅ السؤال 5: صحيح');
+        } else {
+            feedback.push('❌ السؤال 5: الإجابة الصحيحة هي True');
+        }
+        
+        // Q6
+        const q6 = document.getElementById('reading-q6').value.toLowerCase();
+        if (q6.includes('precision agriculture') || q6.includes('satellite') || q6.includes('data analytics')) {
+            score++;
+            feedback.push('✅ السؤال 6: صحيح');
+        } else {
+            feedback.push('❌ السؤال 6: الإجابة الصحيحة هي precision agriculture technologies');
+        }
+        
+        // Q7
+        const q7 = document.querySelector('input[name="q7"]:checked');
+        if (q7 && q7.value === 'b') {
+            score++;
+            feedback.push('✅ السؤال 7: صحيح');
+        } else {
+            feedback.push('❌ السؤال 7: الإجابة الصحيحة هي b');
+        }
+        
+        document.getElementById('reading-score').innerHTML = `
+            <div class="score">
+                <h3>النتيجة: ${score}/7</h3>
+                <p>النسبة المئوية: ${Math.round((score/7)*100)}%</p>
+                ${feedback.join('<br>')}
+            </div>
+        `;
+        
+        updatePracticeStreak();
+    }
+
+    // Writing section
+    const writingTopics = {
+        education: {
+            title: "التعليم والتكنولوجيا",
+            prompt: "Some people believe that technology has made learning more accessible and effective, while others argue that it has reduced the quality of education and human interaction. Discuss both views and give your own opinion."
+        },
+        environment: {
+            title: "البيئة وتغير المناخ",
+            prompt: "Many countries are facing environmental problems. Some people think that these problems can only be solved through international cooperation, while others believe that individual actions are more important. Discuss both views and give your opinion."
+        },
+        health: {
+            title: "الصحة ونمط الحياة",
+            prompt: "In many countries, people are living longer and the population is getting older. Some people think this creates problems for governments, while others believe there are benefits to society having more elderly people. Discuss both views and give your opinion."
+        },
+        technology: {
+            title: "التكنولوجيا والمجتمع",
+            prompt: "Some people think that the increasing use of computers and mobile phones has a negative effect on young people's reading and writing skills. Do you agree or disagree?"
+        },
+        work: {
+            title: "العمل والحياة المهنية",
+            prompt: "Some people believe that working from home is beneficial for both employees and employers, while others think it has more disadvantages. Discuss both views and give your opinion."
+        },
+        culture: {
+            title: "الثقافة والتقاليد",
+            prompt: "In many countries, traditional customs are being lost as people adopt modern lifestyles. Is this a positive or negative development?"
+        }
+    };
+
+    function loadWritingTopic() {
+        const select = document.getElementById('writing-topic');
+        const topic = writingTopics[select.value];
+        document.getElementById('writing-prompt').innerHTML = `
+            <h4>الموضوع: ${topic.title}</h4>
+            <p><strong>Task 2:</strong> ${topic.prompt}</p>
+            <p><em>Write at least 250 words.</em></p>
+        `;
+        document.getElementById('writing-area').value = '';
+        updateWordCount();
+    }
+
+    function updateWordCount() {
+        const text = document.getElementById('writing-area').value;
+        const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+        document.getElementById('word-count').textContent = wordCount;
+        
+        const progress = Math.min((wordCount / 250) * 100, 100);
+        document.getElementById('word-progress').style.width = progress + '%';
+    }
+
+    function analyzeWriting() {
+        const text = document.getElementById('writing-area').value;
+        const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+        
+        let feedback = [];
+        let score = 0;
+        
+        // Word count check
+        if (wordCount >= 250) {
+            feedback.push('✅ عدد الكلمات مناسب');
+            score += 2;
+        } else {
+            feedback.push(`❌ عدد الكلمات قليل (${wordCount}/250)`);
+        }
+        
+        // Structure check
+        const paragraphs = text.split('\n\n').length;
+        if (paragraphs >= 4) {
+            feedback.push('✅ التنظيم جيد (4+ فقرات)');
+            score += 2;
+        } else {
+            feedback.push('❌ يحتاج تنظيم أفضل للفقرات');
+        }
+        
+        // Basic vocabulary check
+        const commonWords = ['however', 'therefore', 'furthermore', 'moreover', 'in conclusion', 'on the other hand'];
+        const foundWords = commonWords.filter(word => text.toLowerCase().includes(word));
+        if (foundWords.length >= 2) {
+            feedback.push('✅ استخدام جيد للكلمات الربط');
+            score += 1;
+        } else {
+            feedback.push('❌ استخدم المزيد من كلمات الربط');
+        }
+        
+        const estimatedBand = Math.min(4 + (score / 5) * 5, 9);
+        
+        document.getElementById('writing-analysis').innerHTML = `
+            <div class="score">
+                <h3>تحليل المقال</h3>
+                <p><strong>عدد الكلمات:</strong> ${wordCount}</p>
+                <p><strong>النقاط:</strong> ${score}/5</p>
+                <p><strong>التقدير التقريبي:</strong> ${estimatedBand.toFixed(1)}/9</p>
+                <br>
+                ${feedback.join('<br>')}
+                <br><br>
+                <strong>نصائح للتحسين:</strong><br>
+                • استخدم مقدمة واضحة تعيد صياغة السؤال<br>
+                • اكتب فقرة لكل وجهة نظر<br>
+                • أضف أمثلة شخصية أو من الواقع<br>
+                • اختتم برأيك الشخصي<br>
+                • راجع القواعد والإملاء
+            </div>
+        `;
+        
+        updatePracticeStreak();
+    }
+
+    function saveWriting() {
+        const text = document.getElementById('writing-area').value;
+        const topic = document.getElementById('writing-topic').value;
+        const timestamp = new Date().toLocaleString('ar');
+        
+        if (!practiceData.writings) practiceData.writings = [];
+        practiceData.writings.push({
+            topic: topic,
+            text: text,
+            date: timestamp
+        });
+        
+        localStorage.setItem('ielts-practice', JSON.stringify(practiceData));
+        alert('تم حفظ المقال بنجاح!');
+    }
+
+    // Speaking section
+    const speakingQuestions = {
+        part1: [
+            "أخبرني عن نفسك وعن مدينتك.",
+            "ما هو عملك أو دراستك؟",
+            "ما هي هواياتك المفضلة؟",
+            "صف منزلك أو مكان إقامتك.",
+            "ما نوع الطعام الذي تحبه؟",
+            "كيف تقضي وقت فراغك عادة؟",
+            "ما هو الفصل المفضل لديك؟ لماذا؟",
+            "هل تحب السفر؟ أين ذهبت مؤخراً؟"
+        ],
+        part2: [
+            "تحدث عن شخص يؤثر عليك بشكل إيجابي. يجب أن تقول: من هو، كيف تعرفه، لماذا يؤثر عليك، وكيف غير حياتك.",
+            "صف مكاناً تود زيارته في المستقبل. يجب أن تقول: أين هو، لماذا تريد الذهاب إليه، ماذا تتوقع أن تفعل هناك، ومتى تخطط للذهاب.",
+            "تحدث عن كتاب أو فيلم أثر عليك. يجب أن تقول: ما هو، متى قرأته أو شاهدته، عن ماذا يتحدث، ولماذا أثر عليك.",
+            "صف مهارة جديدة تعلمتها مؤخراً. يجب أن تقول: ما هي، كيف تعلمتها، لماذا أردت تعلمها، وكيف تستفيد منها الآن."
+        ],
+        part3: [
+            "كيف تعتقد أن التكنولوجيا غيرت طريقة تواصل الناس؟",
+            "ما هي أهمية التعليم في المجتمع الحديث؟",
+            "هل تعتقد أن وسائل التواصل الاجتماعي لها تأثير إيجابي أم سلبي؟",
+            "كيف يمكن للحكومات حل مشكلة التلوث البيئي؟",
+            "ما هو دور الأسرة في تربية الأطفال في العصر الحديث؟",
+            "كيف تغيرت عادات التسوق مع ظهور التجارة الإلكترونية؟"
+        ]
+    };
+
+    function loadSpeakingQuestions() {
+        const category = document.getElementById('speaking-category').value;
+        currentQuestionIndex = 0;
+        displayCurrentQuestion(category);
+    }
+
+    function displayCurrentQuestion(category) {
+        const questions = speakingQuestions[category];
+        if (questions && questions[currentQuestionIndex]) {
+            document.getElementById('current-question').textContent = questions[currentQuestionIndex];
+        }
+    }
+
+    function nextQuestion() {
+        const category = document.getElementById('speaking-category').value;
+        const questions = speakingQuestions[category];
+        currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+        displayCurrentQuestion(category);
+    }
+
+    function toggleRecording() {
+        const button = document.getElementById('record-btn');
+        const status = document.getElementById('recording-status');
+        
+        if (!isRecording) {
+            // Start recording
+            isRecording = true;
+            button.textContent = '⏹️ إيقاف التسجيل';
+            button.classList.add('recording');
+            status.innerHTML = '<p style="color: #4caf50; font-weight: bold;">🔴 جاري التسجيل...</p>';
+            
+            // Check if browser supports speech recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                startSpeechRecognition();
+            } else {
+                status.innerHTML += '<p style="color: #ff6b6b;">⚠️ متصفحك لا يدعم التعرف على الصوت. جرب Chrome أو Edge.</p>';
+            }
+            
+            startSpeakingTimer();
+        } else {
+            // Stop recording
+            isRecording = false;
+            button.textContent = '🎤 ابدأ التسجيل';
+            button.classList.remove('recording');
+            status.innerHTML = '<p style="color: #666;">تم إيقاف التسجيل.</p>';
+            updatePracticeStreak();
+        }
+    }
+
+    function startSpeechRecognition() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) return;
+
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        let finalTranscript = '';
+
+        recognition.onresult = function(event) {
+            let interimTranscript = '';
+            
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                const transcript = event.results[i][0].transcript;
+                if (event.results[i].isFinal) {
+                    finalTranscript += transcript + ' ';
+                } else {
+                    interimTranscript += transcript;
+                }
+            }
+            
+            document.getElementById('speech-feedback').innerHTML = `
+                <div style="background: #f8f9ff; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    <h4>النص المسجل:</h4>
+                    <p><strong>${finalTranscript}</strong><em style="color: #666;">${interimTranscript}</em></p>
+                </div>
+            `;
+        };
+
+        recognition.onerror = function(event) {
+            document.getElementById('recording-status').innerHTML += 
+                `<p style="color: #ff6b6b;">خطأ في التسجيل: ${event.error}</p>`;
+        };
+
+        recognition.onend = function() {
+            if (isRecording) {
+                recognition.start(); // Restart if still recording
+            }
+        };
+
+        recognition.start();
+    }
+
+    // Practice streak management
+    function updatePracticeStreak() {
+        const today = new Date().toDateString();
+        const lastPractice = practiceData.lastPracticeDate;
+        
+        if (lastPractice !== today) {
+            if (lastPractice === new Date(Date.now() - 86400000).toDateString()) {
+                // Yesterday
+                practiceData.streak = (practiceData.streak || 0) + 1;
+            } else if (lastPractice !== today) {
+                // More than one day ago
+                practiceData.streak = 1;
+            }
+            
+            practiceData.lastPracticeDate = today;
+            localStorage.setItem('ielts-practice', JSON.stringify(practiceData));
+        }
+        
+        updateStreakDisplay();
+    }
+
+    function updateStreakDisplay() {
+        document.getElementById('streak-counter').textContent = practiceData.streak || 0;
+        document.getElementById('last-practice').textContent = 
+            practiceData.lastPracticeDate ? 
+            new Date(practiceData.lastPracticeDate).toLocaleDateString('ar') : 
+            'لم تبدأ بعد';
+    }
+
+    // Word count update for writing
+    document.getElementById('writing-area').addEventListener('input', updateWordCount);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        showSection('about');
+        updateStreakDisplay();
+        loadWritingTopic();
+        loadSpeakingQuestions();
+    });
+</script>
+```
+
+</body>
+</html>
